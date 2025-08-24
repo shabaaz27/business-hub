@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BusinessHub - Manage Your Business Efficiently</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="sidebar-title">BusinessHub</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-item active" data-section="dashboard">
+                    <span class="sidebar-icon">📊</span>
+                    <span class="sidebar-text">Dashboard</span>
+                </li>
+                <li class="sidebar-item" data-section="projects">
+                    <span class="sidebar-icon">📁</span>
+                    <span class="sidebar-text">Projects</span>
+                </li>
+                <li class="sidebar-item" data-section="tasks">
+                    <span class="sidebar-icon">✅</span>
+                    <span class="sidebar-text">Tasks</span>
+                </li>
+                <li class="sidebar-item" data-section="team">
+                    <span class="sidebar-icon">👥</span>
+                    <span class="sidebar-text">Team</span>
+                </li>
+                <li class="sidebar-item" data-section="analytics">
+                    <span class="sidebar-icon">📈</span>
+                    <span class="sidebar-text">Analytics</span>
+                </li>
+                <li class="sidebar-item" data-section="settings">
+                    <span class="sidebar-icon">⚙️</span>
+                    <span class="sidebar-text">Settings</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="btn btn--outline sidebar-toggle">☰</button>
+                    <div class="breadcrumb">
+                        <span id="current-section">Dashboard</span>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <div class="search-container">
+                        <input type="text" class="form-control search-input" placeholder="Search projects, tasks, team..." id="global-search">
+                    </div>
+                    <div class="user-profile">
+                        <span class="user-name">Admin User</span>
+                        <div class="user-avatar">AU</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="content-section active">
+                    <div class="section-header">
+                        <h1>Dashboard</h1>
+                        <p class="section-subtitle">Welcome back! Here's what's happening with your business.</p>
+                        <div class="current-date" id="current-date"></div>
+                    </div>
+
+                    <!-- Metrics Cards -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon">💰</div>
+                            <div class="metric-content">
+                                <h3 class="metric-value" id="total-revenue">$485,000</h3>
+                                <p class="metric-label">Total Revenue</p>
+                                <span class="metric-change positive" id="revenue-growth">+12.5%</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">📁</div>
+                            <div class="metric-content">
+                                <h3 class="metric-value" id="active-projects">4</h3>
+                                <p class="metric-label">Active Projects</p>
+                                <span class="status status--info">In Progress</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">👥</div>
+                            <div class="metric-content">
+                                <h3 class="metric-value" id="team-size">8</h3>
+                                <p class="metric-label">Team Members</p>
+                                <span class="status status--success">Active</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">✅</div>
+                            <div class="metric-content">
+                                <h3 class="metric-value" id="pending-tasks">15</h3>
+                                <p class="metric-label">Pending Tasks</p>
+                                <span class="status status--warning">Priority</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <h3>Quick Actions</h3>
+                        <div class="action-buttons">
+                            <button class="btn btn--primary" id="add-project-btn">+ Add Project</button>
+                            <button class="btn btn--secondary" id="add-task-btn">+ Add Task</button>
+                            <button class="btn btn--secondary" id="invite-member-btn">+ Invite Team Member</button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="recent-activity">
+                        <h3>Recent Activity</h3>
+                        <div class="activity-feed" id="activity-feed">
+                            <!-- Activity items will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Projects Section -->
+                <section id="projects-section" class="content-section">
+                    <div class="section-header">
+                        <h1>Projects</h1>
+                        <button class="btn btn--primary" id="new-project-btn">+ New Project</button>
+                    </div>
+                    <div class="projects-grid" id="projects-grid">
+                        <!-- Project cards will be populated by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Tasks Section -->
+                <section id="tasks-section" class="content-section">
+                    <div class="section-header">
+                        <h1>Task Management</h1>
+                        <button class="btn btn--primary" id="new-task-btn">+ New Task</button>
+                    </div>
+                    <div class="kanban-board">
+                        <div class="kanban-column" data-status="To Do">
+                            <h3 class="kanban-header">To Do</h3>
+                            <div class="kanban-tasks" id="todo-tasks"></div>
+                        </div>
+                        <div class="kanban-column" data-status="In Progress">
+                            <h3 class="kanban-header">In Progress</h3>
+                            <div class="kanban-tasks" id="inprogress-tasks"></div>
+                        </div>
+                        <div class="kanban-column" data-status="Review">
+                            <h3 class="kanban-header">Review</h3>
+                            <div class="kanban-tasks" id="review-tasks"></div>
+                        </div>
+                        <div class="kanban-column" data-status="Done">
+                            <h3 class="kanban-header">Done</h3>
+                            <div class="kanban-tasks" id="done-tasks"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Team Section -->
+                <section id="team-section" class="content-section">
+                    <div class="section-header">
+                        <h1>Team Management</h1>
+                        <button class="btn btn--primary" id="add-member-btn">+ Add Member</button>
+                    </div>
+                    <div class="team-grid" id="team-grid">
+                        <!-- Team member cards will be populated by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Analytics Section -->
+                <section id="analytics-section" class="content-section">
+                    <div class="section-header">
+                        <h1>Analytics & Reports</h1>
+                        <button class="btn btn--secondary" id="export-btn">Export Data</button>
+                    </div>
+                    <div class="analytics-grid">
+                        <div class="chart-container">
+                            <h3>Monthly Revenue Trend</h3>
+                            <div style="position: relative; height: 300px;">
+                                <canvas id="revenue-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <h3>Project Status Distribution</h3>
+                            <div style="position: relative; height: 300px;">
+                                <canvas id="project-status-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="analytics-summary">
+                            <h3>Key Insights</h3>
+                            <div class="insight-cards">
+                                <div class="insight-card">
+                                    <h4>Revenue Growth</h4>
+                                    <p>12.5% increase compared to last month</p>
+                                </div>
+                                <div class="insight-card">
+                                    <h4>Project Completion</h4>
+                                    <p>79% average completion rate</p>
+                                </div>
+                                <div class="insight-card">
+                                    <h4>Team Productivity</h4>
+                                    <p>35 tasks completed per team member</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settings-section" class="content-section">
+                    <div class="section-header">
+                        <h1>Settings</h1>
+                        <p class="section-subtitle">Manage your business profile and application preferences</p>
+                    </div>
+                    <div class="settings-content">
+                        <div class="settings-card">
+                            <h3>Business Profile</h3>
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label class="form-label">Business Name</label>
+                                    <input type="text" class="form-control" value="BusinessHub Solutions">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" value="contact@businesshub.com">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Phone</label>
+                                    <input type="tel" class="form-control" value="+1 (555) 123-4567">
+                                </div>
+                                <button type="submit" class="btn btn--primary">Save Changes</button>
+                            </form>
+                        </div>
+                        <div class="settings-card">
+                            <h3>Preferences</h3>
+                            <div class="preference-item">
+                                <label class="form-label">Theme</label>
+                                <select class="form-control" id="theme-selector">
+                                    <option value="system">System Default</option>
+                                    <option value="light">Light</option>
+                                    <option value="dark">Dark</option>
+                                </select>
+                            </div>
+                            <div class="preference-item">
+                                <label class="form-label">Timezone</label>
+                                <select class="form-control">
+                                    <option>UTC-5 (Eastern Time)</option>
+                                    <option>UTC-8 (Pacific Time)</option>
+                                    <option>UTC+0 (GMT)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal hidden" id="project-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="project-modal-title">Add New Project</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="project-form">
+                <div class="form-group">
+                    <label class="form-label">Project Name</label>
+                    <input type="text" class="form-control" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" name="description" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Start Date</label>
+                        <input type="date" class="form-control" name="startDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Due Date</label>
+                        <input type="date" class="form-control" name="dueDate" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Priority</label>
+                        <select class="form-control" name="priority">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                            <option value="Critical">Critical</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Budget</label>
+                        <input type="number" class="form-control" name="budget" min="0" step="1000">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn--secondary modal-cancel">Cancel</button>
+                    <button type="submit" class="btn btn--primary">Save Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal hidden" id="task-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="task-modal-title">Add New Task</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="task-form">
+                <div class="form-group">
+                    <label class="form-label">Task Title</label>
+                    <input type="text" class="form-control" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" name="description" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Project</label>
+                        <select class="form-control" name="projectId" id="task-project-select">
+                            <!-- Options populated by JS -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Assignee</label>
+                        <select class="form-control" name="assigneeId" id="task-assignee-select">
+                            <!-- Options populated by JS -->
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Priority</label>
+                        <select class="form-control" name="priority">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                            <option value="Critical">Critical</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Due Date</label>
+                        <input type="date" class="form-control" name="dueDate">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn--secondary modal-cancel">Cancel</button>
+                    <button type="submit" class="btn btn--primary">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
